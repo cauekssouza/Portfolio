@@ -4,38 +4,85 @@ import { profile } from "@/data/profile";
 
 const HeroSection = () => {
   return (
-    <section className="min-h-screen flex flex-col justify-center items-center bg-gradient-primary text-white relative py-20">
-      <div className="container mx-auto px-8 text-center">
+    <section className="min-h-screen flex flex-col justify-center items-center bg-gradient-primary text-white relative overflow-hidden py-20">
+      {/* Subtle animated ambient background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div
+          className="animate-ambient-float absolute -top-24 -left-24 h-96 w-96 rounded-full blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%)",
+          }}
+        />
+        <div
+          className="animate-ambient-float-reverse absolute -bottom-28 -right-24 h-[28rem] w-[28rem] rounded-full blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(125,211,252,0.28) 0%, rgba(125,211,252,0) 70%)",
+          }}
+        />
+        <div
+          className="animate-ambient-float absolute top-1/3 right-1/4 h-72 w-72 rounded-full blur-3xl"
+          style={{
+            animationDelay: "3s",
+            background:
+              "radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%)",
+          }}
+        />
+      </div>
+
+      <div className="container mx-auto px-8 text-center relative z-10">
         <div className="mb-8">
-          <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-white/20 shadow-2xl">
+          <div
+            className="animate-hero-fade-up w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-white/25 shadow-2xl transition-transform duration-300 hover:scale-[1.03]"
+            style={{ animationDelay: "0ms" }}
+          >
             <img
               src={profile.avatarUrl}
               alt={profile.name}
               className="w-full h-full object-cover"
             />
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold mb-4 animate-fade-in">
+          <h1
+            className="animate-hero-fade-up text-5xl md:text-7xl font-bold mb-4"
+            style={{ animationDelay: "100ms" }}
+          >
             {profile.name}
           </h1>
-          <h2 className="text-xl md:text-2xl font-medium mb-5 text-white/95 max-w-4xl mx-auto leading-snug">
+          <h2
+            className="animate-hero-fade-up text-xl md:text-2xl font-medium mb-5 text-white/95 max-w-4xl mx-auto leading-snug"
+            style={{ animationDelay: "180ms" }}
+          >
             {profile.headline}
           </h2>
-          <p className="inline-flex items-center gap-2 text-sm md:text-base text-white/80 mb-6">
+          <p
+            className="animate-hero-fade-up inline-flex items-center gap-2 text-sm md:text-base text-white/80 mb-6"
+            style={{ animationDelay: "250ms" }}
+          >
             <MapPin className="w-4 h-4" />
             <span>{profile.location}</span>
           </p>
-          <p className="text-base md:text-lg text-white/85 max-w-3xl mx-auto leading-relaxed">
+          <p
+            className="animate-hero-fade-up text-base md:text-lg text-white/85 max-w-3xl mx-auto leading-relaxed"
+            style={{ animationDelay: "320ms" }}
+          >
             Desenvolvedor Full Stack e Engenheiro de Software atuando em funcionalidades web,
             integrações de APIs REST, PostgreSQL, automações com n8n, agentes de IA e Cloud AWS.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+        <div
+          className="animate-hero-fade-up flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
+          style={{ animationDelay: "400ms" }}
+        >
           <Button
             asChild
             size="lg"
             variant="secondary"
-            className="bg-white text-primary hover:bg-white/90 px-8 py-3"
+            className="bg-white text-primary hover:bg-white/95 px-8 py-3 transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
           >
             <a href="#experiencia">Ver Experiência</a>
           </Button>
@@ -43,20 +90,23 @@ const HeroSection = () => {
             asChild
             size="lg"
             variant="outline"
-            className="bg-transparent border-white text-white hover:bg-white hover:text-primary px-8 py-3"
+            className="bg-transparent border-white text-white hover:bg-white hover:text-primary px-8 py-3 transition-[transform,background-color,color,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
           >
             <a href="#contato">Entrar em Contato</a>
           </Button>
         </div>
 
-        <div className="flex justify-center items-center space-x-6">
+        <div
+          className="animate-hero-fade-up flex justify-center items-center space-x-3"
+          style={{ animationDelay: "480ms" }}
+        >
           <a
             href={profile.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
             title="LinkedIn"
-            className="text-white/75 hover:text-white transition-colors"
+            className="p-2.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-[transform,color,background-color] duration-200 hover:-translate-y-1 hover:scale-110 active:scale-95"
           >
             <Linkedin className="w-6 h-6" />
           </a>
@@ -66,7 +116,7 @@ const HeroSection = () => {
             rel="noopener noreferrer"
             aria-label="GitHub"
             title="GitHub"
-            className="text-white/75 hover:text-white transition-colors"
+            className="p-2.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-[transform,color,background-color] duration-200 hover:-translate-y-1 hover:scale-110 active:scale-95"
           >
             <Github className="w-6 h-6" />
           </a>
@@ -76,7 +126,7 @@ const HeroSection = () => {
             rel="noopener noreferrer"
             aria-label="AWS Builder"
             title="AWS Builder"
-            className="text-white/75 hover:text-white transition-colors"
+            className="p-2.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-[transform,color,background-color] duration-200 hover:-translate-y-1 hover:scale-110 active:scale-95"
           >
             <Cloud className="w-6 h-6" />
           </a>
@@ -84,7 +134,7 @@ const HeroSection = () => {
             href={`mailto:${profile.email}`}
             aria-label="E-mail"
             title="E-mail"
-            className="text-white/75 hover:text-white transition-colors"
+            className="p-2.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-[transform,color,background-color] duration-200 hover:-translate-y-1 hover:scale-110 active:scale-95"
           >
             <Mail className="w-6 h-6" />
           </a>
@@ -94,7 +144,7 @@ const HeroSection = () => {
       <a
         href="#sobre"
         aria-label="Ir para Sobre Mim"
-        className="absolute bottom-8 animate-bounce text-white/70 hover:text-white transition-colors"
+        className="absolute bottom-8 z-10 animate-bounce motion-reduce:animate-none text-white/70 hover:text-white transition-colors"
       >
         <ArrowDown className="w-6 h-6" />
       </a>

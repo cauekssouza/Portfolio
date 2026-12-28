@@ -1,5 +1,8 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import Reveal from "@/components/Reveal";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { cn } from "@/lib/utils";
 import {
   Award,
   Briefcase,
@@ -12,57 +15,95 @@ import {
 import { profile } from "@/data/profile";
 
 const ExperienceSection = () => {
+  const { ref: timelineRef, isVisible: isTimelineVisible } =
+    useScrollReveal<HTMLDivElement>({ threshold: 0.12 });
+
   return (
     <section id="experiencia" className="py-20 bg-background">
       <div className="container mx-auto px-8">
-        <div className="text-center mb-16">
+        <Reveal className="text-center mb-16">
           <h2 className="text-4xl font-bold mb-4">
             Experiência, Formação & Qualificações
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Trajetória profissional, formação acadêmica, certificações e idiomas
           </p>
-        </div>
+        </Reveal>
 
         {/* Experiência Profissional */}
         <div className="mb-12">
-          <div className="flex items-center gap-3 mb-6">
+          <Reveal delay={60} className="flex items-center gap-3 mb-6">
             <Briefcase className="w-6 h-6 text-accent" />
             <h3 className="text-2xl font-semibold">Experiência Profissional</h3>
-          </div>
+          </Reveal>
 
-          <div className="space-y-6">
-            {profile.experiences.map((exp) => (
-              <Card key={`${exp.company}-${exp.role}`} className="p-6 md:p-8">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
-                  <div>
-                    <h4 className="text-xl font-semibold">{exp.role}</h4>
-                    <p className="text-accent font-medium text-lg">{exp.company}</p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="secondary" className="inline-flex items-center gap-1.5 px-3 py-1">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {exp.period}
-                    </Badge>
-                    <Badge variant="outline" className="inline-flex items-center gap-1.5 px-3 py-1">
-                      <MapPin className="w-3.5 h-3.5" />
-                      {exp.location}
-                    </Badge>
-                  </div>
-                </div>
+          <div ref={timelineRef} className="relative pl-7 md:pl-10 space-y-6">
+            {/* Progressive vertical timeline rail */}
+            <div
+              aria-hidden="true"
+              className={cn(
+                "absolute left-2.5 md:left-3.5 top-2 bottom-2 w-0.5 bg-gradient-to-b from-accent via-accent/40 to-transparent origin-top transition-transform duration-700 ease-out motion-reduce:transition-none motion-reduce:scale-y-100",
+                isTimelineVisible ? "scale-y-100" : "scale-y-0"
+              )}
+            />
 
-                <ul className="space-y-3 mt-4">
-                  {exp.activities.map((activity) => (
-                    <li
-                      key={activity}
-                      className="flex items-start gap-3 text-muted-foreground leading-relaxed"
-                    >
-                      <CheckCircle2 className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                      <span>{activity}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
+            {profile.experiences.map((exp, expIndex) => (
+              <div key={`${exp.company}-${exp.role}`} className="relative">
+                {/* Timeline node */}
+                <span
+                  aria-hidden="true"
+                  style={{ transitionDelay: `${expIndex * 120 + 100}ms` }}
+                  className={cn(
+                    "absolute -left-[24px] md:-left-[32px] top-8 w-3.5 h-3.5 rounded-full bg-accent ring-4 ring-background shadow-sm transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none motion-reduce:scale-100 motion-reduce:opacity-100",
+                    isTimelineVisible
+                      ? "scale-100 opacity-100"
+                      : "scale-0 opacity-0"
+                  )}
+                />
+
+                <Reveal delay={expIndex * 120}>
+                  <Card className="p-6 md:p-8 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:shadow-md hover:border-accent/40">
+                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
+                      <div>
+                        <h4 className="text-xl font-semibold">{exp.role}</h4>
+                        <p className="text-accent font-medium text-lg">{exp.company}</p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="secondary" className="inline-flex items-center gap-1.5 px-3 py-1">
+                          <Calendar className="w-3.5 h-3.5" />
+                          {exp.period}
+                        </Badge>
+                        <Badge variant="outline" className="inline-flex items-center gap-1.5 px-3 py-1">
+                          <MapPin className="w-3.5 h-3.5" />
+                          {exp.location}
+                        </Badge>
+                      </div>
+                    </div>
+
+                    <ul className="space-y-3 mt-4">
+                      {exp.activities.map((activity, actIndex) => (
+                        <li
+                          key={activity}
+                          style={{
+                            transitionDelay: `${
+                              expIndex * 120 + 180 + actIndex * 70
+                            }ms`,
+                          }}
+                          className={cn(
+                            "flex items-start gap-3 text-muted-foreground leading-relaxed transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100",
+                            isTimelineVisible
+                              ? "opacity-100 translate-y-0"
+                              : "opacity-0 translate-y-3"
+                          )}
+                        >
+                          <CheckCircle2 className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                          <span>{activity}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Card>
+                </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -70,64 +111,70 @@ const ExperienceSection = () => {
         {/* Formação, Certificações e Idiomas */}
         <div className="grid lg:grid-cols-3 gap-6">
           {/* Formação Acadêmica */}
-          <Card className="p-6">
-            <div className="flex items-center gap-3 mb-5">
-              <GraduationCap className="w-6 h-6 text-accent" />
-              <h3 className="text-xl font-semibold">Formação Acadêmica</h3>
-            </div>
-            <div className="space-y-4">
-              {profile.education.map((edu) => (
-                <div key={edu.institution} className="space-y-2">
-                  <h4 className="font-semibold text-base leading-snug">
-                    {edu.institution}
-                  </h4>
-                  <p className="text-muted-foreground text-sm">{edu.degree}</p>
-                  <Badge variant="secondary" className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5" />
-                    {edu.period}
-                  </Badge>
-                </div>
-              ))}
-            </div>
-          </Card>
+          <Reveal delay={0} className="h-full">
+            <Card className="h-full p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:shadow-md hover:border-accent/40">
+              <div className="flex items-center gap-3 mb-5">
+                <GraduationCap className="w-6 h-6 text-accent" />
+                <h3 className="text-xl font-semibold">Formação Acadêmica</h3>
+              </div>
+              <div className="space-y-4">
+                {profile.education.map((edu) => (
+                  <div key={edu.institution} className="space-y-2">
+                    <h4 className="font-semibold text-base leading-snug">
+                      {edu.institution}
+                    </h4>
+                    <p className="text-muted-foreground text-sm">{edu.degree}</p>
+                    <Badge variant="secondary" className="inline-flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5" />
+                      {edu.period}
+                    </Badge>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </Reveal>
 
           {/* Certificações */}
-          <Card className="p-6">
-            <div className="flex items-center gap-3 mb-5">
-              <Award className="w-6 h-6 text-accent" />
-              <h3 className="text-xl font-semibold">Certificações</h3>
-            </div>
-            <div className="space-y-3">
-              {profile.certifications.map((cert) => (
-                <div
-                  key={cert}
-                  className="flex items-center justify-between p-3 rounded-md bg-muted/60"
-                >
-                  <span className="font-medium text-sm">{cert}</span>
-                  <Badge variant="outline">Certificado</Badge>
-                </div>
-              ))}
-            </div>
-          </Card>
+          <Reveal delay={100} className="h-full">
+            <Card className="h-full p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:shadow-md hover:border-accent/40">
+              <div className="flex items-center gap-3 mb-5">
+                <Award className="w-6 h-6 text-accent" />
+                <h3 className="text-xl font-semibold">Certificações</h3>
+              </div>
+              <div className="space-y-3">
+                {profile.certifications.map((cert) => (
+                  <div
+                    key={cert}
+                    className="flex items-center justify-between p-3 rounded-md bg-muted/60"
+                  >
+                    <span className="font-medium text-sm">{cert}</span>
+                    <Badge variant="outline">Certificado</Badge>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </Reveal>
 
           {/* Idiomas */}
-          <Card className="p-6">
-            <div className="flex items-center gap-3 mb-5">
-              <Languages className="w-6 h-6 text-accent" />
-              <h3 className="text-xl font-semibold">Idiomas</h3>
-            </div>
-            <div className="space-y-3">
-              {profile.languages.map((lang) => (
-                <div
-                  key={lang.name}
-                  className="flex items-center justify-between p-3 rounded-md bg-muted/60"
-                >
-                  <span className="font-medium text-sm">{lang.name}</span>
-                  <Badge variant="secondary">{lang.level}</Badge>
-                </div>
-              ))}
-            </div>
-          </Card>
+          <Reveal delay={200} className="h-full">
+            <Card className="h-full p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:shadow-md hover:border-accent/40">
+              <div className="flex items-center gap-3 mb-5">
+                <Languages className="w-6 h-6 text-accent" />
+                <h3 className="text-xl font-semibold">Idiomas</h3>
+              </div>
+              <div className="space-y-3">
+                {profile.languages.map((lang) => (
+                  <div
+                    key={lang.name}
+                    className="flex items-center justify-between p-3 rounded-md bg-muted/60"
+                  >
+                    <span className="font-medium text-sm">{lang.name}</span>
+                    <Badge variant="secondary">{lang.level}</Badge>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </Reveal>
         </div>
       </div>
     </section>
