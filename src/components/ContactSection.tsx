@@ -1,71 +1,75 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Mail, Phone, MapPin, Linkedin, Send } from "lucide-react";
+import { Cloud, ExternalLink, Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
+import { profile } from "@/data/profile";
 
 const ContactSection = () => {
   const contactInfo = [
     {
       icon: Mail,
-      label: "Email",
-      value: "cauekssouza@gmail.com",
-      href: "mailto:cauekssouza@gmail.com"
-    },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: "+51 419921-0636",
-      href: "tel:+554199921-0636"
+      label: "E-mail",
+      value: profile.email,
+      href: `mailto:${profile.email}`,
     },
     {
       icon: MapPin,
-      label: "Location",
-      value: "Curitiba, Paraná, Brazil",
-      href: null
+      label: "Localização",
+      value: profile.location,
+      href: null,
     },
     {
       icon: Linkedin,
       label: "LinkedIn",
-      value: "/in/cauekssouza",
-      href: "https://linkedin.com/in/cauekssouza"
-    }
-  ];
-
-  const interests = [
-    "Technology", "Artificial Intelligence", "Music", "Movies & TV Shows", 
-    "News", "General Topics", "Gaming", "Theater"
+      value: "linkedin.com/in/cauekssouza",
+      href: profile.links.linkedin,
+    },
+    {
+      icon: Github,
+      label: "GitHub",
+      value: "github.com/cauekssouza",
+      href: profile.links.github,
+    },
+    {
+      icon: Cloud,
+      label: "AWS Builder",
+      value: "builder.aws.com",
+      href: profile.links.awsBuilder,
+    },
   ];
 
   return (
-    <section className="py-20 bg-muted/50">
+    <section id="contato" className="py-20 bg-background">
       <div className="container mx-auto px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4">Let's Talk?</h2>
+          <h2 className="text-4xl font-bold mb-4">Vamos Conversar?</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            I'm always open to new opportunities and partnerships. Feel free to get in touch!
+            Estou aberto a conexões, troca de ideias sobre engenharia de software, automação com IA e novos desafios técnicos.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {}
+        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto items-start">
           <div>
-            <h3 className="text-2xl font-semibold mb-8">Contact Information</h3>
+            <h3 className="text-2xl font-semibold mb-8">Contato & Links</h3>
             <div className="grid gap-4">
-              {contactInfo.map((contact, index) => (
-                <Card key={index} className="p-6 transition-all hover:shadow-md">
+              {contactInfo.map((contact) => (
+                <Card key={contact.label} className="p-5 transition-all hover:shadow-md">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
+                    <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center shrink-0">
                       <contact.icon className="w-6 h-6 text-accent" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-sm text-muted-foreground">{contact.label}</p>
                       {contact.href ? (
-                        <a 
+                        <a
                           href={contact.href}
-                          className="font-medium hover:text-accent transition-colors"
-                          target={contact.href.startsWith('http') ? '_blank' : undefined}
-                          rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                          className="font-medium hover:text-accent transition-colors inline-flex items-center gap-1.5 break-all"
+                          target={contact.href.startsWith("http") ? "_blank" : undefined}
+                          rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
                         >
-                          {contact.value}
+                          <span>{contact.value}</span>
+                          {contact.href.startsWith("http") && (
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-70" />
+                          )}
                         </a>
                       ) : (
                         <p className="font-medium">{contact.value}</p>
@@ -75,51 +79,55 @@ const ContactSection = () => {
                 </Card>
               ))}
             </div>
-
-            {}
-            <Card className="mt-8 p-6 bg-accent text-accent-foreground">
-              <h4 className="text-lg font-semibold mb-3">Ready to start my career!</h4>
-              <p className="mb-4 text-accent-foreground/90">
-                I'm looking for opportunities as an Intern, Apprentice, Junior, or Trainee 
-                in front-end web development. Let's build something amazing together!
-              </p>
-              <Button 
-                variant="secondary" 
-                className="bg-white text-accent hover:bg-white/90"
-                size="lg"
-              >
-                <Send className="w-4 h-4 mr-2" />
-                Send Message
-              </Button>
-            </Card>
           </div>
 
-          {/* Interests */}
-          <div>
-            <h3 className="text-2xl font-semibold mb-8">Other Interests</h3>
-            <Card className="p-6">
-              <p className="text-muted-foreground mb-6">
-                Beyond programming, I have various interests that contribute to a broad and creative perspective:
+          <div className="space-y-6 lg:mt-14">
+            <Card className="p-8 bg-accent text-accent-foreground">
+              <h4 className="text-2xl font-semibold mb-3">
+                Conecte-se comigo
+              </h4>
+              <p className="mb-6 text-accent-foreground/90 leading-relaxed">
+                Quer conversar sobre desenvolvimento Full Stack, integrações de APIs,
+                automação com n8n, agentes de IA com LangGraph ou soluções em AWS?
+                Envie um e-mail ou me chame no LinkedIn.
               </p>
               <div className="flex flex-wrap gap-3">
-                {interests.map((interest, index) => (
-                  <span 
-                    key={index}
-                    className="px-3 py-2 bg-muted rounded-full text-sm font-medium"
+                <Button
+                  asChild
+                  variant="secondary"
+                  className="bg-white text-accent hover:bg-white/90"
+                  size="lg"
+                >
+                  <a href={`mailto:${profile.email}`}>
+                    <Send className="w-4 h-4 mr-2" />
+                    Enviar E-mail
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="bg-transparent border-white text-white hover:bg-white hover:text-accent"
+                  size="lg"
+                >
+                  <a
+                    href={profile.links.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    {interest}
-                  </span>
-                ))}
+                    <Linkedin className="w-4 h-4 mr-2" />
+                    LinkedIn
+                  </a>
+                </Button>
               </div>
             </Card>
 
-            {/* Objective */}
-            <Card className="mt-6 p-6">
-              <h4 className="text-lg font-semibold mb-3">My Objective</h4>
-              <p className="text-muted-foreground">
-                I am seeking opportunities as an Intern, Apprentice, Junior, or Trainee 
-                in web development, focused on building websites, web applications, 
-                responsive interfaces, and working with modern technologies such as React, JavaScript, PHP, MySQL, and modern frameworks.
+            <Card className="p-6">
+              <h4 className="text-lg font-semibold mb-3">Áreas de Atuação</h4>
+              <p className="text-muted-foreground leading-relaxed">
+                Engenharia de Software Full Stack com foco em aplicações web modernas
+                (React, Vue.js, Angular, TypeScript), back-end escalável (Python, Go, Node.js,
+                Java/Spring Boot), bancos de dados relacionais e NoSQL, automação de processos
+                com n8n, agentes de IA com LangGraph e infraestrutura em nuvem AWS.
               </p>
             </Card>
           </div>

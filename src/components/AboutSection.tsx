@@ -1,50 +1,70 @@
 import { Card } from "@/components/ui/card";
-import { Code, GraduationCap, Globe, Users } from "lucide-react";
+import { Briefcase, Globe, GraduationCap, ShieldCheck } from "lucide-react";
+import { profile } from "@/data/profile";
 
 const AboutSection = () => {
+  const currentExperience = profile.experiences[0];
+  const mainEducation = profile.education[0];
+
   return (
-    <section className="py-20 bg-background">
+    <section id="sobre" className="py-20 bg-background">
       <div className="container mx-auto px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4">About Me</h2>
+          <h2 className="text-4xl font-bold mb-4">Sobre Mim</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Developer passionate about technology, always looking for new challenges and opportunities for growth.
+            Engenharia de Software, desenvolvimento Full Stack e automação inteligente com foco em impacto real.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <h3 className="text-2xl font-semibold mb-6">My Journey</h3>
-            <p className="text-muted-foreground mb-4 leading-relaxed">
-              Software Engineering at PUCPR, with a strong focus on front-end and web development. 
-              I have solid knowledge of HTML5, CSS3, JavaScript, PHP, and MySQL, as well as experience building user interfaces focused on usability.
+            <h3 className="text-2xl font-semibold mb-6">Minha Trajetória</h3>
+            <p className="text-muted-foreground mb-4 leading-relaxed text-base">
+              {profile.summary}
             </p>
-            <p className="text-muted-foreground leading-relaxed">
-              I constantly seek to learn new technologies and apply software development best practices to create 
-              innovative and functional solutions.
+            <p className="text-muted-foreground leading-relaxed text-base">
+              Atuo na construção de soluções ponta a ponta — da interface moderna ao back-end escalável,
+              passando por modelagem de dados, automação de processos com agentes de IA e boas práticas
+              de qualidade e segurança de código.
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <Card className="p-6 text-center">
               <GraduationCap className="w-8 h-8 text-accent mx-auto mb-3" />
-              <h4 className="font-semibold mb-1">Education</h4>
-              <p className="text-sm text-muted-foreground">6th Semester<br />Software Eng.</p>
+              <h4 className="font-semibold mb-1">Formação</h4>
+              <p className="text-sm text-muted-foreground">
+                Eng. de Software
+                <br />
+                {mainEducation.institution.includes("PUCPR") ? "PUCPR (2023–2026)" : mainEducation.period}
+              </p>
             </Card>
             <Card className="p-6 text-center">
-              <Code className="w-8 h-8 text-accent mx-auto mb-3" />
-              <h4 className="font-semibold mb-1">Technologies</h4>
-              <p className="text-sm text-muted-foreground">9+ Modern<br />Skills</p>
+              <Briefcase className="w-8 h-8 text-accent mx-auto mb-3" />
+              <h4 className="font-semibold mb-1">Atuação Atual</h4>
+              <p className="text-sm text-muted-foreground">
+                {currentExperience.company}
+                <br />
+                IA & Automação
+              </p>
+            </Card>
+            <Card className="p-6 text-center">
+              <ShieldCheck className="w-8 h-8 text-accent mx-auto mb-3" />
+              <h4 className="font-semibold mb-1">Segurança em Escala</h4>
+              <p className="text-sm text-muted-foreground">
+                +450 Repositórios
+                <br />
+                SonarQube & IA
+              </p>
             </Card>
             <Card className="p-6 text-center">
               <Globe className="w-8 h-8 text-accent mx-auto mb-3" />
-              <h4 className="font-semibold mb-1">International</h4>
-              <p className="text-sm text-muted-foreground">3 Countries<br />Visited</p>
-            </Card>
-            <Card className="p-6 text-center">
-              <Users className="w-8 h-8 text-accent mx-auto mb-3" />
-              <h4 className="font-semibold mb-1">Leadership</h4>
-              <p className="text-sm text-muted-foreground">Class<br />Representative</p>
+              <h4 className="font-semibold mb-1">Idiomas</h4>
+              <p className="text-sm text-muted-foreground">
+                Inglês Profissional
+                <br />
+                Espanhol Básico
+              </p>
             </Card>
           </div>
         </div>
