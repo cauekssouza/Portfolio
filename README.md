@@ -44,16 +44,53 @@ Sou Desenvolvedor Full Stack e Engenheiro de Software pela PUCPR, em Curitiba. N
 
 ### Job Match & Application Copilot
 
-Assistente de carreira full-stack com IA para análise de aderência a vagas (LinkedIn/Gupy) e gestão de candidaturas em português e inglês. Arquitetura em monorepo com FastMCP (Python), FastAPI + LangGraph (Gemini 2.5 Flash), gateway SSE em Go, interfaces em Angular e Vue 3 e automações via n8n, com deploy planejado em AWS (EC2, Docker Compose, Caddy e Amplify).
+Copiloto de carreira full-stack com IA para análise de aderência a vagas (LinkedIn, Gupy, etc.) e gestão de candidaturas em português e inglês. Cruza a descrição da vaga com o Perfil Mestre, aponta palavras-chave (ATS) faltantes e rascunha mensagens para recrutadores com respostas em streaming em tempo real.
 
 - **Repositório:** [github.com/cauekssouza/Agente-IA-de-Vagas](https://github.com/cauekssouza/Agente-IA-de-Vagas)
 - **Stack:** Python, FastAPI, LangGraph, FastMCP, Go, Angular, Vue 3, n8n, Gemini 2.5 Flash, AWS
+
+### Chatbot com IA (RAG & Auto-Otimização de Prompt)
+
+Chatbot com IA que utiliza RAG (Retrieval-Augmented Generation) com Vector Store, integração com APIs externas em tempo real e ciclo de feedback ativo para analisar avaliações do usuário e atualizar dinamicamente o prompt do sistema.
+
+- **Repositório:** [github.com/cauekssouza/ChatbotIA](https://github.com/cauekssouza/ChatbotIA)
+- **Stack:** Python, Gemini API, RAG, Vector Store, Docker
 
 ### BodyPuzzle
 
 Aplicação web full-stack para gerenciamento de treinos e rotinas de exercícios.
 
 - **Stack:** React, Supabase, Vercel, Git
+
+### ConstructionCon
+
+Software de gestão de obras no modelo multi-tenant projetado para otimizar a administração de construtoras, centralizando funcionalidades de ERP e CRM para gestão de múltiplos projetos, equipes e clientes em um ambiente unificado.
+
+- **Repositório:** [github.com/J4kedi/constructioncon](https://github.com/J4kedi/constructioncon)
+
+### Farmicon
+
+Aplicação Java para comparar preços de medicamentos em farmácias de Curitiba, com gerenciamento de informações de farmácias, preços atualizados e localização.
+
+- **Repositório:** [github.com/cauekssouza/Farmicon](https://github.com/cauekssouza/Farmicon)
+- **Stack:** Java
+
+### Flavour Hunter (Flavor Stalker)
+
+Sistema web vinculado à PUCPR (fev. 2024 – jun. 2024) para divulgar estabelecimentos gastronômicos da cidade, promovendo visibilidade a pequenos restaurantes e melhor experiência para turistas.
+
+- **Repositório:** [github.com/cauekssouza/Flavor_Stalker](https://github.com/cauekssouza/Flavor_Stalker)
+- **Stack:** JavaScript, HTML, CSS, PHP, MySQL
+
+### Gerenciador de Tarefas
+
+Aplicação para organização e gerenciamento de tarefas.
+
+- **Repositório:** [github.com/cauekssouza/Gerenciador-deTarefas](https://github.com/cauekssouza/Gerenciador-deTarefas)
+
+### Life Runner of Dragons
+
+Projeto publicado no GitHub.
 
 ---
 

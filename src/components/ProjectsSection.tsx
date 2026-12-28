@@ -16,53 +16,70 @@ const ProjectsSection = () => {
         </div>
 
         <div className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto">
-          {profile.projects.map((project) => (
-            <Card
-              key={project.title}
-              className="p-6 md:p-8 flex flex-col justify-between transition-all hover:shadow-md"
-            >
-              <div>
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="w-11 h-11 bg-accent/10 rounded-lg flex items-center justify-center shrink-0">
-                    <FolderGit2 className="w-5 h-5 text-accent" />
+          {profile.projects.map((project) => {
+            const hasStack = project.stack.length > 0;
+            const hasFooter = hasStack || Boolean(project.repositoryUrl);
+
+            return (
+              <Card
+                key={project.title}
+                className="p-6 md:p-8 flex flex-col justify-between transition-all hover:shadow-md"
+              >
+                <div>
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="w-11 h-11 bg-accent/10 rounded-lg flex items-center justify-center shrink-0">
+                      <FolderGit2 className="w-5 h-5 text-accent" />
+                    </div>
+                    <h3 className="text-xl font-semibold leading-snug pt-1.5">
+                      {project.title}
+                    </h3>
                   </div>
-                  <h3 className="text-xl font-semibold leading-snug pt-1.5">
-                    {project.title}
-                  </h3>
+
+                  <p
+                    className={`text-muted-foreground leading-relaxed${
+                      hasFooter ? " mb-6" : ""
+                    }`}
+                  >
+                    {project.description}
+                  </p>
                 </div>
 
-                <p className="text-muted-foreground leading-relaxed mb-6">
-                  {project.description}
-                </p>
-              </div>
+                {hasFooter && (
+                  <div>
+                    {hasStack && (
+                      <div className="flex flex-wrap gap-2">
+                        {project.stack.map((tech) => (
+                          <Badge key={tech} variant="secondary">
+                            {tech}
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
 
-              <div>
-                <div className="flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <Badge key={tech} variant="secondary">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-
-                {project.repositoryUrl && (
-                  <div className="mt-6 pt-4 border-t border-border">
-                    <Button asChild variant="outline" size="sm">
-                      <a
-                        href={project.repositoryUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    {project.repositoryUrl && (
+                      <div
+                        className={`${
+                          hasStack ? "mt-6 " : ""
+                        }pt-4 border-t border-border`}
                       >
-                        <Github className="w-4 h-4" />
-                        <span>Ver Repositório</span>
-                        <ExternalLink className="w-3.5 h-3.5 opacity-70" />
-                      </a>
-                    </Button>
+                        <Button asChild variant="outline" size="sm">
+                          <a
+                            href={project.repositoryUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <Github className="w-4 h-4" />
+                            <span>Ver Repositório</span>
+                            <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                          </a>
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 )}
-              </div>
-            </Card>
-          ))}
+              </Card>
+            );
+          })}
         </div>
       </div>
     </section>
