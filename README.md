@@ -1,8 +1,8 @@
-# Cauê Klosoviski Stadler de Souza — Portfólio
+# Cauê Souza — Portfólio
 
-**Engenheiro de Software | Desenvolvedor Full Stack | React, TypeScript, Node.js, Python, Java & n8n**
+**Software Engineer | Dev Fullstack | Python, Go, TypeScript, Angular Vue, React | n8n & AWS**
 
-Curitiba, PR
+Curitiba, Paraná, Brasil
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-cauekssouza-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/cauekssouza)
 [![GitHub](https://img.shields.io/badge/GitHub-cauekssouza-181717?style=flat&logo=github)](https://github.com/cauekssouza)
@@ -13,7 +13,7 @@ Curitiba, PR
 
 ## Resumo Profissional
 
-Engenheiro de Software formado pela PUCPR e Desenvolvedor Full Stack, com experiência prática em IA e automação no Chaves na Mão, atuando na evolução e manutenção de aplicações web de alto tráfego. Domínio no desenvolvimento front-end com React.js e TypeScript, serviços back-end em Node.js e integração de APIs RESTful conectadas a bancos relacionais e não relacionais, além de automações com IA e n8n. Orientado a Clean Code, arquitetura modular de componentes e metodologias ágeis, com foco em performance e experiência do usuário.
+Sou Desenvolvedor Full Stack e Engenheiro de Software pela PUCPR, em Curitiba.No Chaves na Mão, trabalho com funcionalidades web, integrações de APIs REST, bancos de dados PostgreSQL e automações com n8n e agentes de IA.Em um dos meus projetos, conectei ao SonarQube para classificar e remediar vulnerabilidades em mais de 450 repositórios.Stack principal• Front end: React, TypeScript, Tailwind CSS• Back-end: Node.js, Python Java, Spring Boot, APIs REST• Dados: PostgreSQL, MySQL, SQL Server, MongoDB• IA e automação: n8nInglês avançado. Contato: cauekssouza@gmail.com
 
 ---
 
@@ -31,13 +31,13 @@ Engenheiro de Software formado pela PUCPR e Desenvolvedor Full Stack, com experi
 
 ## Experiência Profissional
 
-### Chaves na Mão LTDA — Estagiário de IA e Automação
-*Fev/2026 - Atual • Curitiba, PR*
+### Chaves na Mão — Estagiário de inteligência artificial e automação de processos
+*fevereiro de 2026 - Present • Curitiba, Paraná, Brasil*
 
-- Desenvolvimento e manutenção de funcionalidades web e integrações de APIs RESTful para suporte às plataformas do portal.
-- Implantação de novas plataformas tecnológicas e automação de processos de deploy e rotinas internas utilizando fluxos no n8n.
-- Modelagem, atualização e manutenção de bancos de dados PostgreSQL, assegurando integridade e consistência de dados quantitativos e qualitativos.
-- Apoio ao gerenciamento de projetos ágeis, alinhamentos técnicos entre equipes e documentação de arquitetura e processos.
+- Desenvolvimento e manutenção de funcionalidades web e integrações de APIs REST para as plataformas do portal.
+- Automação de deploy e de rotinas internas com n8n e agentes de IA.
+- Modelagem e manutenção de bancos de dados PostgreSQL.
+- Implantação de novas plataformas e documentação de arquitetura e processos em ambiente ágil.
 
 ---
 
@@ -103,8 +103,8 @@ Projeto publicado no GitHub.
 
 ## Formação Acadêmica
 
-- **Pontifícia Universidade Católica do Paraná (PUCPR)**
-  Bacharelado em Engenharia de Software • *Conclusão: 2026*
+- **Pontifícia Universidade Católica do Paraná**
+  Bacharelado, Software Engineering  • * (março de 2023 - dezembro de 2026*
 
 ---
 
@@ -126,7 +126,6 @@ Projeto publicado no GitHub.
 
 ## Idiomas
 
-- **Português:** Nativo
 - **Inglês:** Avançado
 - **Espanhol:** Básico
 
