@@ -1,10 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { ArrowDown, Cloud, Github, Linkedin, Mail, MapPin } from "lucide-react";
-import { profile } from "@/data/profile";
+import { useLanguage } from "@/hooks/useLanguage";
+import { profileBase, profileData } from "@/data/profile";
 
 const HeroSection = () => {
+  const { language } = useLanguage();
+  const profile = profileData[language];
+
   return (
-    <section className="min-h-screen flex flex-col justify-center items-center bg-gradient-primary text-white relative overflow-hidden py-20">
+    <section className="min-h-screen flex flex-col justify-center items-center bg-gradient-primary text-white relative overflow-hidden pt-28 pb-20">
       {/* Subtle animated ambient background */}
       <div
         aria-hidden="true"
@@ -41,8 +45,8 @@ const HeroSection = () => {
             style={{ animationDelay: "0ms" }}
           >
             <img
-              src={profile.avatarUrl}
-              alt={profile.name}
+              src={profileBase.avatarUrl}
+              alt={profileBase.fullName}
               className="w-full h-full object-cover"
             />
           </div>
@@ -50,13 +54,13 @@ const HeroSection = () => {
             className="animate-hero-fade-up text-5xl md:text-7xl font-bold mb-4"
             style={{ animationDelay: "100ms" }}
           >
-            {profile.name}
+            {profileBase.shortName}
           </h1>
           <h2
             className="animate-hero-fade-up text-xl md:text-2xl font-medium mb-5 text-white/95 max-w-4xl mx-auto leading-snug"
             style={{ animationDelay: "180ms" }}
           >
-            {profile.headline}
+            {profile.hero.headline}
           </h2>
           <p
             className="animate-hero-fade-up inline-flex items-center gap-2 text-sm md:text-base text-white/80 mb-6"
@@ -69,8 +73,7 @@ const HeroSection = () => {
             className="animate-hero-fade-up text-base md:text-lg text-white/85 max-w-3xl mx-auto leading-relaxed"
             style={{ animationDelay: "320ms" }}
           >
-            Desenvolvedor Full Stack e Engenheiro de Software atuando em funcionalidades web,
-            integrações de APIs REST, PostgreSQL, automações com n8n, agentes de IA e Cloud AWS.
+            {profile.hero.summary}
           </p>
         </div>
 
@@ -84,7 +87,7 @@ const HeroSection = () => {
             variant="secondary"
             className="bg-white text-primary hover:bg-white/95 px-8 py-3 transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
           >
-            <a href="#experiencia">Ver Experiência</a>
+            <a href="#experiencia">{profile.hero.ctaExperience}</a>
           </Button>
           <Button
             asChild
@@ -92,7 +95,7 @@ const HeroSection = () => {
             variant="outline"
             className="bg-transparent border-white text-white hover:bg-white hover:text-primary px-8 py-3 transition-[transform,background-color,color,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
           >
-            <a href="#contato">Entrar em Contato</a>
+            <a href="#contato">{profile.hero.ctaContact}</a>
           </Button>
         </div>
 
@@ -101,7 +104,7 @@ const HeroSection = () => {
           style={{ animationDelay: "480ms" }}
         >
           <a
-            href={profile.links.linkedin}
+            href={profileBase.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -111,7 +114,7 @@ const HeroSection = () => {
             <Linkedin className="w-6 h-6" />
           </a>
           <a
-            href={profile.links.github}
+            href={profileBase.links.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -121,7 +124,7 @@ const HeroSection = () => {
             <Github className="w-6 h-6" />
           </a>
           <a
-            href={profile.links.awsBuilder}
+            href={profileBase.links.awsBuilder}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="AWS Builder"
@@ -131,9 +134,9 @@ const HeroSection = () => {
             <Cloud className="w-6 h-6" />
           </a>
           <a
-            href={`mailto:${profile.email}`}
-            aria-label="E-mail"
-            title="E-mail"
+            href={`mailto:${profileBase.email}`}
+            aria-label={profile.hero.emailLabel}
+            title={profile.hero.emailLabel}
             className="p-2.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-[transform,color,background-color] duration-200 hover:-translate-y-1 hover:scale-110 active:scale-95"
           >
             <Mail className="w-6 h-6" />
@@ -143,7 +146,7 @@ const HeroSection = () => {
 
       <a
         href="#sobre"
-        aria-label="Ir para Sobre Mim"
+        aria-label={profile.hero.scrollAriaLabel}
         className="absolute bottom-8 z-10 animate-bounce motion-reduce:animate-none text-white/70 hover:text-white transition-colors"
       >
         <ArrowDown className="w-6 h-6" />

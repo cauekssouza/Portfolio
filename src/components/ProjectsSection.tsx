@@ -3,16 +3,22 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/Reveal";
 import { ExternalLink, FolderGit2, Github } from "lucide-react";
-import { profile } from "@/data/profile";
+import { useLanguage } from "@/hooks/useLanguage";
+import { profileData } from "@/data/profile";
 
 const ProjectsSection = () => {
+  const { language } = useLanguage();
+  const profile = profileData[language];
+
   return (
-    <section id="projetos" className="py-20 bg-muted/50">
+    <section id="projetos" className="py-20 bg-muted/50 scroll-mt-16">
       <div className="container mx-auto px-8">
         <Reveal className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4">Projetos em Destaque</h2>
+          <h2 className="text-4xl font-bold mb-4">
+            {profile.projects.heading}
+          </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Projetos full-stack que combinam desenvolvimento web moderno, automação e inteligência artificial
+            {profile.projects.subheading}
           </p>
         </Reveal>
 
@@ -23,7 +29,7 @@ const ProjectsSection = () => {
 
             return (
               <Reveal
-                key={project.title}
+                key={index}
                 delay={(index % 2) * 110}
                 className="h-full"
               >
@@ -77,7 +83,7 @@ const ProjectsSection = () => {
                               rel="noopener noreferrer"
                             >
                               <Github className="w-4 h-4 transition-transform duration-200 group-hover/repo:scale-110" />
-                              <span>Ver Repositório</span>
+                              <span>{profile.projects.viewRepository}</span>
                               <ExternalLink className="w-3.5 h-3.5 opacity-70 transition-[transform,opacity] duration-200 group-hover/repo:opacity-100 group-hover/repo:translate-x-0.5 group-hover/repo:-translate-y-0.5" />
                             </a>
                           </Button>

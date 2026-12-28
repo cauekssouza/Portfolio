@@ -2,32 +2,44 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Reveal from "@/components/Reveal";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { useLanguage } from "@/hooks/useLanguage";
 import { cn } from "@/lib/utils";
-import { Bot, Cloud, Code2, Database, Globe, Sparkles } from "lucide-react";
-import { profile, type SkillCategory } from "@/data/profile";
+import {
+  Bot,
+  Code2,
+  Database,
+  Globe,
+  Server,
+  Sparkles,
+  Wrench,
+} from "lucide-react";
+import { profileData, type SkillCategory } from "@/data/profile";
 
 const categoryConfig: Record<
   SkillCategory["key"],
   { icon: typeof Globe; color: string }
 > = {
+  languages: { icon: Code2, color: "text-amber-500" },
   frontend: { icon: Globe, color: "text-blue-500" },
-  backend: { icon: Code2, color: "text-green-500" },
+  backend: { icon: Server, color: "text-green-500" },
   data: { icon: Database, color: "text-purple-500" },
   ai: { icon: Bot, color: "text-cyan-500" },
-  cloud: { icon: Cloud, color: "text-orange-500" },
+  tools: { icon: Wrench, color: "text-orange-500" },
 };
 
 const SkillsSection = () => {
+  const { language } = useLanguage();
+  const profile = profileData[language];
   const { ref: gridRef, isVisible: isGridVisible } =
     useScrollReveal<HTMLDivElement>({ threshold: 0.1 });
 
   return (
-    <section id="skills" className="py-20 bg-muted/50">
+    <section id="skills" className="py-20 bg-muted/50 scroll-mt-16">
       <div className="container mx-auto px-8">
         <Reveal className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4">Competências & Stack</h2>
+          <h2 className="text-4xl font-bold mb-4">{profile.skills.heading}</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Tecnologias e ferramentas que utilizo para construir aplicações web, APIs, bancos de dados e automações com IA
+            {profile.skills.subheading}
           </p>
         </Reveal>
 
@@ -36,7 +48,7 @@ const SkillsSection = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <div className="flex items-center gap-2 text-accent font-semibold">
                 <Sparkles className="w-5 h-5" />
-                <span>Principais Destaques:</span>
+                <span>{profile.skills.topSkillsLabel}</span>
               </div>
               <div className="flex flex-wrap justify-center gap-2">
                 {profile.highlights.map((item) => (
@@ -57,7 +69,7 @@ const SkillsSection = () => {
             const { icon: Icon, color } = categoryConfig[category.key];
             return (
               <div
-                key={category.title}
+                key={category.key}
                 style={{ transitionDelay: `${categoryIndex * 90}ms` }}
                 className={cn(
                   "h-full transition-[transform,opacity] duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100",
@@ -74,7 +86,7 @@ const SkillsSection = () => {
                   <div className="flex flex-wrap gap-2">
                     {category.skills.map((skill, skillIndex) => (
                       <span
-                        key={skill}
+                        key={skillIndex}
                         style={{
                           transitionDelay: `${
                             categoryIndex * 90 + skillIndex * 45
